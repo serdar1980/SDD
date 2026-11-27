@@ -1,0 +1,35 @@
+# Разделы .sdd.toml для профиля software. Допиши в конец .sdd.toml.
+# В общих разделах задай: [project] kind = "software", [verification] method =
+# "тесты и CI", [specs] check — команда проверки формы specs/ (если есть).
+
+[stack]
+name = ""                    # go | python | java | dotnet | node | ...
+version_file = ""            # где зафиксирована версия языка и зависимости: go.mod, pyproject.toml, pom.xml
+rules = ""                   # файл правил стека относительно корня: specs/rules/go_rule.md
+layout = []                  # раскладка исходников: ["cmd/<app> — программа", "internal/<пакет> — по пакету на ответственность"]
+extra_rules = []             # правила, специфичные для этого проекта и не входящие в файл правил стека
+
+[commands]                   # пустая строка — такой команды в проекте нет
+build = ""
+build_all = ""
+lint = ""                    # статический анализ / vet
+test = ""
+
+[ci]
+system = ""                  # github-actions | gitlab-ci | none
+test_workflow = ""           # файл workflow с проверками, например .github/workflows/test.yml
+gates = []                   # что должно пройти до слияния и выпуска: ["lint", "test", "specs check"]
+
+[state]                      # заполняется, если подключён specs/rules/state_rule.md
+storage = ""                 # где и что хранится: "SQLite в $XDG_STATE_HOME/<имя>"
+schema_version = ""          # как хранится версия схемы: "PRAGMA user_version"
+recoverable = ""             # что восстановимо пересчётом, а что нет
+
+[release]                    # заполняется, если подключён specs/rules/releases_rule.md
+tag_format = "vX.Y.Z"
+tag_branch = ""              # ветка, на которой ставится тег
+version_source = ""          # откуда программа берёт версию: "git describe при сборке"
+notes_file = "RELEASE-NOTES.adoc"
+release_workflow = ""        # файл workflow выпуска
+release_command = ""         # команда выпуска вручную: "make release TAG=vX.Y.Z"
+major_requires_author = true # мажорная версия только по согласованию с автором
